@@ -1,0 +1,278 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding-bottom: 2rem;
+}
+
+.stepItem {
+    display: flex;
+    gap: 1rem;
+    opacity: 0;
+    animation: slideIn 0.4s ease-out forwards;
+}
+
+.timeline {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 2rem;
+    position: relative;
+}
+
+.line {
+    width: 2px;
+    flex: 1;
+    background-color: #334155;
+    /* slate-700 */
+    margin-top: 0.5rem;
+    transition: background-color 0.3s;
+}
+
+/* Active Line Gradient */
+.active .line {
+    background: linear-gradient(to bottom, #60a5fa, #334155);
+}
+
+.iconWrapper {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #1e293b;
+    /* slate-800 */
+    border: 2px solid #334155;
+    /* slate-700 */
+    color: #94a3b8;
+    /* slate-400 */
+    z-index: 10;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.active .iconWrapper {
+    border-color: #60a5fa;
+    /* blue-400 */
+    color: #60a5fa;
+    box-shadow: 0 0 15px rgba(96, 165, 250, 0.3);
+    background-color: #1e293b;
+}
+
+/* Pulse animation for active state */
+.active .iconWrapper::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 2px solid #60a5fa;
+    opacity: 0.8;
+    animation: pulse 1.5s infinite;
+}
+
+.completed .iconWrapper {
+    background-color: #3b82f6;
+    /* blue-500 default (thought) */
+    border-color: #3b82f6;
+    color: white;
+}
+
+/* Specific styling for completed states by type */
+.type_mcp_call.completed .iconWrapper {
+    background-color: #f59e0b;
+    /* amber-500 */
+    border-color: #f59e0b;
+    color: white;
+}
+
+.type_mcp_response.completed .iconWrapper {
+    background-color: #10b981;
+    /* emerald-500 */
+    border-color: #10b981;
+    color: white;
+}
+
+
+.content {
+    flex: 1;
+    padding-bottom: 1rem;
+}
+
+.header {
+    display: flex;
+    align-items: flex-start;
+    /* Changed to flex-start for multiline support */
+    flex-direction: column;
+    gap: 0.25rem;
+    margin-bottom: 0.5rem;
+}
+
+.titleRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.title {
+    font-weight: 600;
+    color: #cbd5e1;
+    /* slate-300 */
+    font-size: 0.95rem;
+}
+
+.titleJp {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    /* slate-400 */
+    font-weight: 500;
+}
+
+.timestamp {
+    font-size: 0.75rem;
+    color: #64748b;
+    /* slate-500 */
+    margin-left: auto;
+}
+
+.body {
+    background-color: #1e293b;
+    /* slate-800 */
+    border: 1px solid #334155;
+    /* slate-700 */
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+    color: #cbd5e1;
+    /* slate-300 */
+    line-height: 1.6;
+    transition: all 0.3s ease;
+}
+
+.active .body {
+    border-color: #60a5fa;
+    /* blue-400 */
+    background-color: rgba(30, 41, 59, 0.8);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.messageJp {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    /* slate-400 */
+    margin-top: 0.25rem;
+    padding-top: 0.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.jsonBlock {
+    background-color: #0f172a;
+    /* slate-950 */
+    padding: 0.75rem;
+    border-radius: 0.375rem;
+    font-family: monospace;
+    font-size: 0.8rem;
+    color: #a5b4fc;
+    /* indigo-300 */
+    margin-top: 0.5rem;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    border: 1px solid #1e293b;
+}
+
+/* Specific styling for different step types */
+.type_mcp_call.active .body {
+    border-color: #f59e0b;
+    /* amber-500 */
+}
+
+.type_mcp_call.active .iconWrapper {
+    border-color: #f59e0b;
+    color: #f59e0b;
+}
+
+.type_mcp_call.active .iconWrapper::after {
+    border-color: #f59e0b;
+}
+
+.type_mcp_response.active .body {
+    border-color: #10b981;
+    /* emerald-500 */
+}
+
+.type_mcp_response.active .iconWrapper {
+    border-color: #10b981;
+    color: #10b981;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+
+    50% {
+        transform: scale(1.6);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 0;
+    }
+}
+/* server info and outgoing requests */
+.serverInfo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    color: #94a3b8; /* slate-400 */
+    background: rgba(15, 23, 42, 0.4);
+    padding: 0.125rem 0.5rem;
+    border-radius: 999px;
+    border: 1px solid #334155;
+    margin-left: 0.5rem;
+}
+
+.arrowContainer {
+    display: flex;
+    align-items: center;
+    color: #64748b;
+    font-family: monospace;
+    font-size: 0.7rem;
+    overflow: hidden;
+}
+
+.arrow {
+    display: inline-block;
+    animation: moveRight 1s linear infinite;
+}
+
+@keyframes moveRight {
+    0% { transform: translateX(-4px); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateX(4px); opacity: 0; }
+}
+
+/* Update default active styles to be more compatible */
+.type_mcp_call.active .body, .type_mcp_call.completed .body {
+    border-color: #f59e0b; /* amber-500 */
+}
+
+.type_mcp_response.active .body, .type_mcp_response.completed .body {
+    border-color: #10b981; /* emerald-500 */
+}
